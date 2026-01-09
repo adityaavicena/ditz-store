@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Produk - {{ toko }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+    <div class="sidebar">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <h2>{{ toko }}</h2>
+        <a href="/">🧾 Kasir</a>
+        <a href="/produk">📦 Produk</a>
+        <a href="/history">📜 Riwayat</a>
+        <a href="/dashboard">📊 Dashboard</a>
+    </div>
+
+    <div class="content">
+        <h1>📦 Manajemen Produk</h1>
+
+        <div class="card">
+            <form method="post" action="/add_produk">
+                <input name="nama" placeholder="Nama Produk" required>
+                <input name="harga" type="number" placeholder="Harga" required>
+                <input name="stok" type="number" placeholder="Stok" required>
+                <button type="submit">➕ Tambah Produk</button>
+            </form>
+        </div>
+
+        <table>
+            <tr><th>No</th><th>Nama</th><th>Harga</th><th>Stok</th></tr>
+            {% for p in data %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ p[1] }}</td>
+                <td>Rp {{ "{:,}".format(p[2]).replace(",", ".") }}</td>
+                <td>{{ p[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
